@@ -1,0 +1,18 @@
+{% extends "layout.html" %} 
+    {% import "_macros.html" as datos_macro %} 
+        {%block container %}
+        <h1>Distancia</h1>
+
+        
+        <form action="" method="post">
+            {{datos_macro.datos('X1', 'Ingresar el numero 1')}}
+            {{datos_macro.datos('Y1', 'Ingresar el numero 2')}}
+            {{datos_macro.datos('X2', 'Ingresar el numero 1')}}
+            {{datos_macro.datos('Y2', 'Ingresar el numero 2')}}
+          <div class="mb-3">
+            <label for="operacion" class="form-label">operacion</label>
+          </div>
+          <button type="submit" class="btn btn-primary">Calcular</button>
+        </form>
+        <h1>La distancia de los puntos es = {{res}}</h1>
+    {% endblock %}
