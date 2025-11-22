@@ -5,8 +5,7 @@ from config import config
 
 app = Flask (__name__)
 
-CORS(app)
-
+CORS(app, resources= {r"/alumnos/*": {"origins": "http://localhost:4200"}})
 conexion = MySQL(app)
 
 @app.route('/alumnos', methods=['GET'])
@@ -19,7 +18,7 @@ def listar_alumnos():
         alumnos = []
 
         for fila in datos:
-            alumno = {'matricula':fila[0], 'nombre':fila[1], 'apellido':fila[2], 'correo':fila[3]}
+            alumno = {'matricula':fila[0], 'nombre':fila[1], 'apaterno':fila[2], 'amaterno':fila[3], 'correo':fila[4]}
             alumnos.append(alumno)
         return jsonify({'alumnos': alumnos, 'mensaje':'Alumnos encontrados', "exito":True})
     except Exception as ex:
